@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protect Our Farmland</title>
+  <style>
+    :root {
+      --green: #174f2a;
+      --green-2: #2f6b3d;
+      --gold: #d8a928;
+      --tan: #f4ead6;
+      --brown: #7a4a23;
+      --cream: #fffaf0;
+      --text: #1f2a1f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(rgba(23, 79, 42, 0.88), rgba(23, 79, 42, 0.88)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 95px 20px;
+    }
+
+    header h1 {
+      font-size: 3.25rem;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 1.25rem;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .tagline {
+      color: var(--gold);
+      font-weight: bold;
+      margin-top: 16px;
+      font-size: 1.15rem;
+    }
+
+    nav {
+      background: var(--green);
+      padding: 14px 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 13px;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    section {
+      padding: 60px 8%;
+    }
+
+    .section-title {
+      color: var(--green);
+      font-size: 2rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .intro-text {
+      max-width: 900px;
+      margin: 0 auto 25px auto;
+      text-align: center;
+      font-size: 1.08rem;
+    }
+
+    .opinion-box {
+      background: var(--green);
+      color: white;
+      padding: 35px;
+      border-radius: 18px;
+      text-align: center;
+      max-width: 970px;
+      margin: auto;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .opinion-box h2 {
+      color: var(--gold);
+      margin-bottom: 12px;
+      font-size: 1.9rem;
+    }
+
+    .stats-grid, .audience-grid, .component-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      border-top: 7px solid var(--gold);
+    }
+
+    .card h3 {
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+
+    .stat-number {
+      color: var(--brown);
+      font-size: 2.25rem;
+      font-weight: bold;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .source {
+      font-size: 0.82rem;
+      color: #555;
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 35px;
+      align-items: center;
+    }
+
+    .image-box {
+      background: var(--tan);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .image-box img {
+      width: 100%;
+      display: block;
+    }
+
+    .placeholder {
+      width: 100%;
+      min-height: 240px;
+      background: var(--tan);
+      border: 2px dashed var(--brown);
+      border-radius: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--brown);
+      font-weight: bold;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+    }
+
+    .component-card {
+      background: white;
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      border-left: 8px solid var(--green-2);
+    }
+
+    .component-card h3 {
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+
+    .component-card .upload-note {
+      margin-top: 14px;
+      padding: 12px;
+      background: var(--tan);
+      color: var(--brown);
+      border-radius: 10px;
+      font-weight: bold;
+    }
+
+    .cta {
+      background: var(--brown);
+      color: white;
+      text-align: center;
+      padding: 60px 8%;
+    }
+
+    .cta h2 {
+      color: var(--gold);
+      font-size: 2rem;
+      margin-bottom: 18px;
+    }
+
+    .cta ol {
+      max-width: 700px;
+      margin: 20px auto;
+      text-align: left;
+      font-size: 1.1rem;
+    }
+
+    .cta li {
+      margin-bottom: 10px;
+    }
+
+    footer {
+      background: var(--green);
+      color: white;
+      padding: 35px 8%;
+      font-size: 0.9rem;
+    }
+
+    footer h3 {
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    footer p {
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 700px) {
+      header h1 {
+        font-size: 2.25rem;
+      }
+      nav a {
+        display: inline-block;
+        margin: 7px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="home">
+    <h1>Protect Our Farmland</h1>
+    <p>Farmland is not empty land waiting to be developed. It is the foundation of our food supply, rural economy, and agricultural identity.</p>
+    <p class="tagline">Protect the land that feeds us.</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#issue">Issue</a>
+    <a href="#proof">Facts</a>
+    <a href="#audience">Audience</a>
+    <a href="#components">Media Components</a>
+    <a href="#action">Take Action</a>
+    <a href="#sources">Works Cited</a>
+  </nav>
+
+  <section id="issue">
+    <div class="opinion-box">
+      <h2>Stop Paving Over the Land That Feeds Us</h2>
+      <p>Farmland loss is a serious issue that threatens food security, rural communities, and long-term economic stability. Continued urban expansion onto agricultural land is something we cannot afford economically, environmentally, or culturally.</p>
+    </div>
+  </section>
+
+  <section id="proof">
+    <h2 class="section-title">The Issue Can Be Proven</h2>
+    <p class="intro-text">The facts below support the campaign’s message across every media component. They show that farmland loss is measurable, economically costly, and connected to the well-being of farming communities.</p>
+
+    <div class="stats-grid">
+      <div class="card">
+        <span class="stat-number">18 million</span>
+        <h3>Acres at risk</h3>
+        <p>Up to 18 million acres of U.S. agricultural land could be affected by urbanization by 2040 if current development trends continue.</p>
+        <p class="source">Xie et al., 2023</p>
+      </div>
+
+      <div class="card">
+        <span class="stat-number">21 million</span>
+        <h3>Acres of low-density growth</h3>
+        <p>Low-density residential development is projected to expand by about 21 million acres by 2040, adding pressure to agricultural land.</p>
+        <p class="source">Xie et al., 2023</p>
+      </div>
+
+      <div class="card">
+        <span class="stat-number">30–40%</span>
+        <h3>Higher yield potential</h3>
+        <p>Urbanizing regions often convert highly productive cropland with 30–40% higher yield potential than replacement land.</p>
+        <p class="source">Andrade et al., 2021</p>
+      </div>
+
+      <div class="card">
+        <span class="stat-number">7</span>
+        <h3>Growth scenarios modeled</h3>
+        <p>Urban growth research in California’s San Joaquin Valley compared seven development scenarios and found sprawling status quo growth created the greatest farmland and revenue losses.</p>
+        <p class="source">Roth et al., 2012</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: var(--tan);">
+    <div class="split">
+      <div>
+        <h2 class="section-title" style="text-align:left;">Why This Matters to Me</h2>
+        <p>As someone studying agriculture and communicating with different audiences about agricultural issues, I see farmland as more than open space. Farmland supports farmers, local economies, food production, and rural communities. When that land disappears under roads and subdivisions, communities lose something that cannot easily be replaced.</p>
+        <p>That is why this campaign uses a direct but practical message: growth is important, but it should not come at the cost of losing the land that feeds us.</p>
+      </div>
+      <div class="placeholder">Add your logo or campaign image here</div>
+    </div>
+  </section>
+
+  <section id="audience">
+    <h2 class="section-title">Who This Campaign Is For</h2>
+    <p class="intro-text">Different audiences need different messages, but every part of this campaign connects back to the same goal: helping people understand why farmland protection matters.</p>
+
+    <div class="audience-grid">
+      <div class="card">
+        <h3>Local & State Policymakers</h3>
+        <p>Policymakers influence zoning, land-use planning, and development decisions. This campaign frames farmland loss as a fiscal and planning issue by emphasizing smart growth, infrastructure costs, and long-term economic stability.</p>
+      </div>
+
+      <div class="card">
+        <h3>Farmers & Rural Landowners</h3>
+        <p>Farmers and landowners experience farmland loss directly. This campaign connects with them through messages about farm viability, land legacy, fairness, and rural community stability.</p>
+      </div>
+
+      <div class="card">
+        <h3>Urban Consumers</h3>
+        <p>Urban consumers may not think about where food production begins. This campaign connects farmland protection to food security, sustainability, and the everyday choices people make as voters and consumers.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="components" style="background: var(--tan);">
+    <h2 class="section-title">Media Components</h2>
+    <p class="intro-text">The following pages are prepared for the media pieces that will be uploaded separately. Each one supports the same campaign message and call to action.</p>
+
+    <div class="component-grid">
+      <div class="component-card">
+        <h3>Blog Post</h3>
+        <p>This page will include the campaign blog post explaining why farmland loss should concern farmers, policymakers, and everyday consumers.</p>
+        <div class="upload-note">Upload or paste blog post here.</div>
+      </div>
+
+      <div class="component-card">
+        <h3>Infographic</h3>
+        <p>This page will display the campaign infographic, which visually explains farmland loss using key statistics and a clear call to protect agricultural land.</p>
+        <div class="upload-note">Upload infographic image or PDF here.</div>
+      </div>
+
+      <div class="component-card">
+        <h3>Podcast Series</h3>
+        <p>This page will include the three-episode podcast series covering why farmland is being lost, the hidden costs of sprawl, and how people can help protect farmland.</p>
+        <div class="upload-note">Upload MP3/MP4 podcast files here.</div>
+      </div>
+
+      <div class="component-card">
+        <h3>Social Media Mock Posts</h3>
+        <p>This page will include the Instagram and Twitter/X mock posts created for @ProtectOurFarmland. Each post uses facts, visuals, and a call to action.</p>
+        <div class="upload-note">Upload social media post images and captions here.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="action" class="cta">
+    <h2>Protect Farmland Before It’s Gone</h2>
+    <p>This campaign brings every media piece together around one clear message: farmland protection starts with awareness and local action.</p>
+    <ol>
+      <li>Support smart growth policies in your town, county, or state.</li>
+      <li>Learn where development is replacing farmland in your community.</li>
+      <li>Support local farmers and local food systems.</li>
+      <li>Share reliable information about farmland loss with others.</li>
+    </ol>
+    <p class="tagline">Protect the land that feeds us.</p>
+  </section>
+
+  <footer id="sources">
+    <h3>Works Cited</h3>
+    <p>Andrade, J., Diogo, V., & Koomen, E. (2021). Impact of urbanization trends on production of key staple crops. <em>Ambio, 51</em>(4), 1039–1051. https://doi.org/10.1007/s13280-021-01674-z</p>
+    <p>Roth, N. E., Thorne, J. H., Johnston, R. A., Quinn, J. F., & McCoy, M. C. (2012). Modeling impacts to agricultural revenue and government service costs from urban growth. <em>Journal of Agriculture, Food Systems, and Community Development, 2</em>(4). https://doi.org/10.5304/jafscd.2012.024.008</p>
+    <p>Wang, D., Qian, W., & Guo, X. (2019). Gains and losses: Does farmland acquisition harm farmers’ welfare? <em>Land Use Policy, 86</em>, 78–90. https://doi.org/10.1016/j.landusepol.2019.04.037</p>
+    <p>Xie, Y., Lark, T. J., Brown, C., & Gibbs, H. K. (2023). U.S. farmland under threat of urbanization: Future development scenarios to 2040. <em>Land, 12</em>(3), 574. https://doi.org/10.3390/land12030574</p>
+  </footer>
+</body>
+</html>
